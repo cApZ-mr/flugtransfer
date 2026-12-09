@@ -12,8 +12,13 @@
   <link rel="icon" href="/icon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="/fx.js" defer></script>
 </head>
-<body>
+<body class="fx">
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <canvas id="net" aria-hidden="true"></canvas>
+
   <header class="top wrap">
     <div class="bar glass">
       <a class="brand" href="/"><img src="/icon.png" alt="">Flugtransfer</a>
@@ -27,107 +32,191 @@
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="hero">
-      <div>
-        <div class="eyebrow">Für Cabin- &amp; Cockpit-Crews</div>
-        <h1>Dein Dienstplan.<br>Deine Spesen.<br><em>Dein Tausch.</em></h1>
+  <main>
+    <!-- 1 · Hero: Text fliegt beim Scrollen weg, Handy kippt aus 3D in die Ebene -->
+    <div class="hero wrap" id="hero">
+      <div class="hero-text">
+        <div class="eyebrow"><span class="dot"></span>Für Cabin- &amp; Cockpit-Crews</div>
+        <h1>
+          <span class="line"><span>Dein Dienstplan.</span></span>
+          <span class="line"><span>Deine Spesen.</span></span>
+          <span class="line"><span><em>Dein Tausch.</em></span></span>
+        </h1>
         <p class="lead">Flugtransfer bringt Dienstplan, Spesen und Diensttausch in eine App. Link aus deiner Crew-Software einfügen – den Rest erledigt die App.</p>
-        <div class="cta" id="download">
-          <a class="btn lime" href="#download" aria-disabled="true">
+        <div class="cta">
+          <a class="btn lime" href="#download">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.8-4.1zM13.9 5.1c.7-.9 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
             Bald im App Store
           </a>
-          <a class="btn ghost" href="#funktionen">Mehr erfahren</a>
+          <a class="btn ghost" href="#story">Mehr erfahren</a>
         </div>
         <p class="note">Kostenlos · für iPhone und iPad · kein Tracking, keine Werbung</p>
       </div>
 
-      <div class="phone" aria-hidden="true">
-        <div class="screen">
-          <h3>Start</h3>
-          <div class="status">
-            <small>HEUTE</small>
-            <b>Frei</b>
-            Nächster Dienst in 2 Tagen
-          </div>
-          <div class="sec">Dein Briefing <span>FRA › PMI › FRA</span></div>
-          <div class="mini glass">
-            <div class="row">Check-in <b>08:00</b></div>
-            <div class="row">Abflug <b>09:00</b></div>
-            <div class="row">Abholung <b>06:45</b></div>
-            <div class="row">Spesen <b>16 €</b></div>
-          </div>
-          <div class="sec">Dein Monat <span>Dezember</span></div>
-          <div class="tiles">
-            <div class="tile on"><b>312 €</b><small>Spesen</small></div>
-            <div class="tile"><b>11</b><small>Flugtage</small></div>
-            <div class="tile"><b>58,4</b><small>Block h</small></div>
-          </div>
-          <div class="sec">Börse <span>2 passende</span></div>
-          <div class="mini glass">
-            <div class="row">XY102 FRA–VIE <b style="color:var(--lime)">Tausch</b></div>
-            <div class="row">XY230 FRA–LIS <b>Abgabe</b></div>
+      <div class="hero-phone" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <h3>Start</h3>
+            <div class="status">
+              <small>HEUTE</small>
+              <b>Frei</b>
+              Nächster Dienst in 2 Tagen
+            </div>
+            <div class="sec">Dein Briefing <span>FRA › PMI › FRA</span></div>
+            <div class="mini glass">
+              <div class="row">Check-in <b>08:00</b></div>
+              <div class="row">Abflug <b>09:00</b></div>
+              <div class="row">Abholung <b>06:45</b></div>
+              <div class="row">Spesen <b>16 €</b></div>
+            </div>
+            <div class="sec">Dein Monat <span>Dezember</span></div>
+            <div class="tiles">
+              <div class="tile on"><b>312 €</b><small>Spesen</small></div>
+              <div class="tile"><b>11</b><small>Flugtage</small></div>
+              <div class="tile"><b>58,4</b><small>Block h</small></div>
+            </div>
+            <div class="sec">Börse <span>2 passende</span></div>
+            <div class="mini glass">
+              <div class="row">XY102 FRA–VIE <b style="color:var(--lime)">Tausch</b></div>
+              <div class="row">XY230 FRA–LIS <b>Abgabe</b></div>
+            </div>
           </div>
         </div>
+        <div class="phone-glow"></div>
       </div>
+
+      <a class="scroll-hint" href="#story" aria-label="Weiter nach unten"><span></span></a>
     </div>
 
-    <section id="funktionen">
-      <div class="eyebrow">Funktionen</div>
-      <h2>Alles, was du zwischen zwei Umläufen brauchst.</h2>
-      <p class="sub">Keine Tabellen, kein Abtippen. Flugtransfer liest deinen Dienstplan und rechnet für dich.</p>
+    <!-- 2 · Laufband, bewegt sich mit dem Scrollen -->
+    <div class="marquee" aria-hidden="true">
+      <div class="m-row" data-speed="-0.35"><span>Kostenlos ✦ Kein Tracking ✦ Keine Werbung ✦ Ortszeit weltweit ✦ BMF-Pauschalen ✦ Regelprüfung ✦ Kostenlos ✦ Kein Tracking ✦ Keine Werbung ✦ Ortszeit weltweit ✦ BMF-Pauschalen ✦ Regelprüfung ✦</span></div>
+      <div class="m-row outline" data-speed="0.25"><span>Dienstplan ✦ Spesen ✦ Tauschbörse ✦ Chat ✦ Erinnerungen ✦ Dienstplan ✦ Spesen ✦ Tauschbörse ✦ Chat ✦ Erinnerungen ✦ Dienstplan ✦ Spesen ✦ Tauschbörse ✦</span></div>
+    </div>
+
+    <!-- 3 · Scroll-Story: Handy bleibt stehen, Bildschirm wechselt mit jedem Kapitel -->
+    <section class="story" id="story" data-step="0">
+      <div class="wrap story-grid">
+        <div class="story-sticky">
+          <div class="phone">
+            <div class="screen stack">
+              <div class="scr">
+                <h3>Dienstplan</h3>
+                <div class="seg"><b>Liste</b><span>Monat</span></div>
+                <div class="day"><i>MO<b>08</b></i><div><b>FRA › PMI › FRA</b><small>Check-in 08:00 · Abholung 06:45</small></div><em>16 €</em></div>
+                <div class="day free"><i>DI<b>09</b></i><div><b>Frei</b><small>Base FRA</small></div></div>
+                <div class="day"><i>MI<b>10</b></i><div><b>FRA › JFK</b><small>Check-in 10:15 · 9:05 h Block</small></div><em>40 €</em></div>
+                <div class="day lay"><i>DO<b>11</b></i><div><b>Layover New York</b><small>Ortszeit −6 h · 1 $ = 0,94 €</small></div><em>59 €</em></div>
+                <div class="day"><i>FR<b>12</b></i><div><b>JFK › FRA</b><small>Check-in 17:40</small></div><em>40 €</em></div>
+                <div class="day free"><i>SA<b>13</b></i><div><b>Frei</b><small>Base FRA</small></div></div>
+              </div>
+              <div class="scr">
+                <h3>Spesen</h3>
+                <div class="big"><small>DEZEMBER</small><b><span data-count="312">312</span> €</b>steuerfrei nach BMF</div>
+                <div class="bars">
+                  <span style="--h:.28"><i>PMI</i></span><span style="--h:.92"><i>JFK</i></span><span style="--h:.45"><i>VIE</i></span><span style="--h:.7"><i>LIS</i></span><span style="--h:.36"><i>OLB</i></span><span style="--h:1"><i>MIA</i></span>
+                </div>
+                <div class="mini glass">
+                  <div class="row">Umläufe <b>6</b></div>
+                  <div class="row">Abwesenheit <b>14 Tage</b></div>
+                  <div class="row">Eigene Sätze <b>aus</b></div>
+                </div>
+              </div>
+              <div class="scr">
+                <h3>Börse</h3>
+                <div class="offer glass">
+                  <div class="row"><b>XY102 FRA–VIE</b><span class="pill lime">Tausch</span></div>
+                  <small>Fr 12.12. · 07:10 – 13:45</small>
+                  <ul class="checks"><li>Rolle passt</li><li>Keine Überschneidung</li><li>Ruhezeit eingehalten</li><li>Freie Tage bleiben</li></ul>
+                </div>
+                <div class="offer glass dim">
+                  <div class="row"><b>XY230 FRA–LIS</b><span class="pill">Abgabe</span></div>
+                  <small>So 14.12. · 06:00 – 14:20</small>
+                </div>
+                <div class="chatbubble">Passt bei mir – tauschen wir? ✈︎</div>
+              </div>
+            </div>
+          </div>
+          <div class="dots"><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="story-steps">
+          <div class="chapter">
+            <div class="eyebrow">01 · Dienstplan</div>
+            <h2>Link rein.<br>Plan da.</h2>
+            <p>Kalender-Link aus deiner Crew-Software einfügen – als Liste oder Monat, mit Check-in, Abholung und Layover in Ortszeit. Änderungen erkennt die App von selbst.</p>
+          </div>
+          <div class="chapter">
+            <div class="eyebrow">02 · Spesen</div>
+            <h2>Rechnet,<br>während du fliegst.</h2>
+            <p>Automatisch nach den Verpflegungspauschalen des BMF – pro Umlauf und als Monatsübersicht. Abweichende Sätze aus deinem Tarifvertrag trägst du einfach selbst ein.</p>
+          </div>
+          <div class="chapter">
+            <div class="eyebrow">03 · Tauschbörse</div>
+            <h2>Tauschen,<br>ohne zu rätseln.</h2>
+            <p>Dienste anbieten und finden. Bevor du fragst, prüft die App Rolle, Überschneidungen, Ruhezeit und freie Tage. Dann direkt im Chat absprechen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Funktionen -->
+    <section id="funktionen" class="wrap">
+      <div class="eyebrow" data-reveal>Funktionen</div>
+      <h2 class="xl" data-reveal>Alles zwischen<br>zwei Umläufen.</h2>
       <div class="grid">
-        <div class="card glass">
+        <div class="card glass" data-reveal>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
           <h4>Dienstplan</h4>
-          <p>Kalender-Link aus deiner Crew-Software einfügen – als Liste oder Monat, mit Check-in, Abholung und Layover in Ortszeit.</p>
+          <p>Liste oder Monat, mit Check-in, Abholung und Layover in Ortszeit.</p>
         </div>
-        <div class="card glass">
+        <div class="card glass" data-reveal>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/></svg></div>
           <h4>Spesen</h4>
-          <p>Automatisch nach den Verpflegungspauschalen des BMF – pro Umlauf und als Monatsübersicht. Eigene Sätze möglich.</p>
+          <p>Nach BMF-Pauschalen, pro Umlauf und als Monatsübersicht. Eigene Sätze möglich.</p>
         </div>
-        <div class="card glass">
+        <div class="card glass" data-reveal>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></div>
           <h4>Tauschbörse</h4>
-          <p>Dienste anbieten und finden. Die App prüft Rolle, Überschneidungen, Ruhezeit und freie Tage, bevor du fragst.</p>
+          <p>Angebote mit Regelprüfung: Rolle, Überschneidung, Ruhezeit, freie Tage.</p>
         </div>
-        <div class="card glass">
+        <div class="card glass" data-reveal>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
           <h4>Chat</h4>
-          <p>Tausch direkt absprechen, bei der Airline beantragen – die App erkennt die Freigabe an deinem Dienstplan.</p>
+          <p>Tausch direkt absprechen. Die App erkennt die Freigabe an deinem Dienstplan.</p>
         </div>
-        <div class="card glass">
+        <div class="card glass" data-reveal>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4"/></svg></div>
           <h4>Erinnerungen</h4>
-          <p>Vor Dienstbeginn, bei Änderungen im Dienstplan, bei neuen Nachrichten und passenden Angeboten.</p>
+          <p>Vor Dienstbeginn, bei Planänderungen, neuen Nachrichten und passenden Angeboten.</p>
         </div>
-        <div class="card glass">
+        <div class="card glass" data-reveal>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
           <h4>Weltweit in Ortszeit</h4>
-          <p>Zeiten am Zielort, Zeitverschiebung zur Base und Wechselkurse der EZB – auf Deutsch oder Englisch.</p>
+          <p>Zeitverschiebung zur Base und EZB-Wechselkurse – auf Deutsch oder Englisch.</p>
         </div>
       </div>
     </section>
 
-    <section id="so-gehts">
-      <div class="eyebrow">So geht's</div>
-      <h2>In zwei Minuten startklar.</h2>
-      <div class="steps">
-        <div class="step glass"><b>App laden</b><p>Kostenlos für iPhone und iPad.</p></div>
-        <div class="step glass"><b>Mit Crew-Mail anmelden</b><p>Nur Adressen deiner Airline – so bleibt die Börse unter Kolleginnen und Kollegen.</p></div>
-        <div class="step glass"><b>Kalender-Link einfügen</b><p>Den Abo-Link (webcal:// oder https://) aus deiner Crew-Software kopieren.</p></div>
-        <div class="step glass"><b>Loslegen</b><p>Dienstplan, Spesen und passende Angebote erscheinen sofort.</p></div>
+    <!-- 5 · So geht's: Linie zeichnet sich, Flugzeug fliegt mit -->
+    <section id="so-gehts" class="wrap">
+      <div class="eyebrow" data-reveal>So geht's</div>
+      <h2 class="xl" data-reveal>In zwei Minuten<br>startklar.</h2>
+      <div class="route">
+        <div class="track"><i class="fill"></i><svg class="plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+        <div class="stop" data-reveal><b>App laden</b><p>Kostenlos für iPhone und iPad.</p></div>
+        <div class="stop" data-reveal><b>Mit Crew-Mail anmelden</b><p>Nur Adressen deiner Airline – so bleibt die Börse unter Kolleginnen und Kollegen.</p></div>
+        <div class="stop" data-reveal><b>Kalender-Link einfügen</b><p>Den Abo-Link (webcal:// oder https://) aus deiner Crew-Software kopieren.</p></div>
+        <div class="stop" data-reveal><b>Loslegen</b><p>Dienstplan, Spesen und passende Angebote erscheinen sofort.</p></div>
       </div>
     </section>
 
-    <section id="datenschutz">
-      <div class="eyebrow">Datenschutz</div>
-      <h2>Was auf deinem Gerät bleibt, bleibt auf deinem Gerät.</h2>
-      <p class="sub">Crew-Listen mit Namen und Personalnummern deiner Kolleginnen und Kollegen werden nie hochgeladen. Kein Tracking, keine Werbung, keine Analyse-Dienste.</p>
+    <!-- 6 · Datenschutz: Satz leuchtet Wort für Wort auf -->
+    <section id="datenschutz" class="wrap">
+      <div class="eyebrow" data-reveal>Datenschutz</div>
+      <p class="words">Was auf deinem Gerät bleibt, bleibt auf deinem Gerät. Crew-Listen mit Namen und Personalnummern werden nie hochgeladen. Kein Tracking. Keine Werbung. Keine Analyse-Dienste.</p>
       <div class="privacy">
-        <div class="card glass">
+        <div class="card glass" data-reveal>
           <span class="pill lime">Nur auf deinem Gerät</span>
           <ul>
             <li>Eingelesener Dienstplan mit Crew-Listen und Hotels</li>
@@ -135,7 +224,7 @@
             <li>Einstellungen</li>
           </ul>
         </div>
-        <div class="card glass">
+        <div class="card glass" data-reveal>
           <span class="pill">Auf dem Server in Frankfurt</span>
           <ul>
             <li>Konto und Profil (Name, Rolle, Station, Airline)</li>
@@ -144,29 +233,33 @@
           </ul>
         </div>
       </div>
-      <p class="note">Details in der <a href="/datenschutz">Datenschutzerklärung</a>. Konto und Daten löschst du jederzeit in der App unter Profil › Konto.</p>
+      <p class="note" data-reveal>Details in der <a href="/datenschutz">Datenschutzerklärung</a>. Konto und Daten löschst du jederzeit in der App unter Profil › Konto.</p>
     </section>
 
-    <section id="support">
-      <div class="eyebrow">Hilfe</div>
-      <h2>Häufige Fragen</h2>
-      <div style="margin-top:24px">
-        <details class="glass"><summary>Was kostet Flugtransfer?</summary><p>Nichts. Die App ist kostenlos, ohne Werbung und ohne In-App-Käufe.</p></details>
-        <details class="glass"><summary>Wo finde ich meinen Kalender-Link?</summary><p>In deiner Crew-Software gibt es meist eine Funktion wie „Kalender abonnieren“, „iCal-Export“ oder „Dienstplan synchronisieren“. Kopiere den Link (beginnt mit webcal:// oder https://) und füge ihn in Flugtransfer unter Profil › Dienstplan ein.</p></details>
-        <details class="glass"><summary>Warum kann ich mich nicht mit meiner privaten Mail anmelden?</summary><p>Die Börse ist nur für Crews derselben Airline. Deshalb ist die Anmeldung auf die Crew-Mail-Adressen der Airlines beschränkt.</p></details>
-        <details class="glass"><summary>Gilt ein Tausch, sobald wir uns im Chat einig sind?</summary><p>Nein. Ein Tausch gilt erst, wenn die Einsatzplanung deiner Airline ihn bestätigt hat. Flugtransfer erkennt die Freigabe, sobald der Dienst in deinem Dienstplan auftaucht. Die Regelprüfung der App ersetzt keine FTL-Prüfung.</p></details>
-        <details class="glass"><summary>Wie genau sind die Spesen?</summary><p>Die App rechnet nach den Verpflegungspauschalen des Bundesfinanzministeriums (Kalendertage in deutscher Zeit). Das ist eine unverbindliche Schätzung und keine Steuerberatung. Abweichende Sätze aus deinem Tarifvertrag kannst du selbst eintragen.</p></details>
-        <details class="glass"><summary>Hat Flugtransfer etwas mit meiner Airline zu tun?</summary><p>Nein. Flugtransfer ist unabhängig und steht in keiner Verbindung zu einer Fluggesellschaft.</p></details>
-        <details class="glass"><summary>Wie melde ich Inhalte oder Personen?</summary><p>Direkt in der App über „Melden“ im Chat oder am Angebot. Wir prüfen Meldungen innerhalb von 24 Stunden. Du kannst Personen außerdem blockieren.</p></details>
-        <details class="glass"><summary>Wie lösche ich mein Konto?</summary><p>In der App unter Profil › Konto › Konto löschen. Profil, Angebote und Chats werden vom Server gelöscht, der Dienstplan vom Gerät.</p></details>
+    <!-- 7 · FAQ -->
+    <section id="support" class="wrap">
+      <div class="eyebrow" data-reveal>Hilfe</div>
+      <h2 class="xl" data-reveal>Häufige Fragen</h2>
+      <div class="faq">
+        <details class="glass" data-reveal><summary>Was kostet Flugtransfer?</summary><p>Nichts. Die App ist kostenlos, ohne Werbung und ohne In-App-Käufe.</p></details>
+        <details class="glass" data-reveal><summary>Wo finde ich meinen Kalender-Link?</summary><p>In deiner Crew-Software gibt es meist eine Funktion wie „Kalender abonnieren“, „iCal-Export“ oder „Dienstplan synchronisieren“. Kopiere den Link (beginnt mit webcal:// oder https://) und füge ihn in Flugtransfer unter Profil › Dienstplan ein.</p></details>
+        <details class="glass" data-reveal><summary>Warum kann ich mich nicht mit meiner privaten Mail anmelden?</summary><p>Die Börse ist nur für Crews derselben Airline. Deshalb ist die Anmeldung auf die Crew-Mail-Adressen der Airlines beschränkt.</p></details>
+        <details class="glass" data-reveal><summary>Gilt ein Tausch, sobald wir uns im Chat einig sind?</summary><p>Nein. Ein Tausch gilt erst, wenn die Einsatzplanung deiner Airline ihn bestätigt hat. Flugtransfer erkennt die Freigabe, sobald der Dienst in deinem Dienstplan auftaucht. Die Regelprüfung der App ersetzt keine FTL-Prüfung.</p></details>
+        <details class="glass" data-reveal><summary>Wie genau sind die Spesen?</summary><p>Die App rechnet nach den Verpflegungspauschalen des Bundesfinanzministeriums (Kalendertage in deutscher Zeit). Das ist eine unverbindliche Schätzung und keine Steuerberatung. Abweichende Sätze aus deinem Tarifvertrag kannst du selbst eintragen.</p></details>
+        <details class="glass" data-reveal><summary>Hat Flugtransfer etwas mit meiner Airline zu tun?</summary><p>Nein. Flugtransfer ist unabhängig und steht in keiner Verbindung zu einer Fluggesellschaft.</p></details>
+        <details class="glass" data-reveal><summary>Wie melde ich Inhalte oder Personen?</summary><p>Direkt in der App über „Melden“ im Chat oder am Angebot. Wir prüfen Meldungen innerhalb von 24 Stunden. Du kannst Personen außerdem blockieren.</p></details>
+        <details class="glass" data-reveal><summary>Wie lösche ich mein Konto?</summary><p>In der App unter Profil › Konto › Konto löschen. Profil, Angebote und Chats werden vom Server gelöscht, der Dienstplan vom Gerät.</p></details>
       </div>
+    </section>
 
-      <div class="contact glass" style="margin-top:24px">
-        <div>
-          <h3>Noch Fragen?</h3>
-          <p>Schreib uns – wir antworten auf Deutsch oder Englisch.</p>
-        </div>
-        <a class="btn lime" href="mailto:support@flugtransfer.com">support@flugtransfer.com</a>
+    <!-- 8 · Abschluss -->
+    <section class="finale wrap" id="download">
+      <div class="ring" aria-hidden="true"></div>
+      <h2 class="mega" data-reveal>Bereit zum<br><em>Abflug?</em></h2>
+      <p class="sub" data-reveal>Flugtransfer kommt bald in den App Store. Fragen? Wir antworten auf Deutsch oder Englisch.</p>
+      <div class="cta center" data-reveal>
+        <span class="btn lime" aria-disabled="true">Bald im App Store</span>
+        <a class="btn ghost" href="mailto:support@flugtransfer.com">support@flugtransfer.com</a>
       </div>
     </section>
   </main>
