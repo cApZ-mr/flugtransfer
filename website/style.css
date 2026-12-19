@@ -438,5 +438,4 @@ details p { animation: fadeup .5s both; }
 @media (prefers-reduced-motion: reduce) {
   .fx *, .fx *::before, .fx *::after { animation: none !important; transition: none !important; }
   .js [data-reveal], .story-steps .chapter { opacity: 1; transform: none; filter: none; }
-  #net { display: none; }
 }

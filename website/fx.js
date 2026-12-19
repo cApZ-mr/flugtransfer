@@ -78,7 +78,6 @@
         `translate3d(0, ${-p * 60}px, ${-p * 300}px) rotateX(${8 + p * 30 - my * 6}deg) rotateY(${-14 + p * 14 + mx * 10}deg)`;
       heroPhone.style.opacity = 1 - p * 0.9;
     }
-    canvas.style.opacity = 1 - clamp(y / h) * 0.65;
 
     const mr = marquee.getBoundingClientRect();
     if (mr.bottom > 0 && mr.top < h) rows.forEach(r =>
@@ -100,58 +99,5 @@
     if (scrollY < innerHeight) queue();
   }, { passive: true });
 
-  // Hintergrund: Flugnetz mit Lichtpunkten, die zwischen Flughäfen fliegen
-  const canvas = $('#net'), ctx = canvas.getContext('2d');
-  let W, H, nodes = [], arcs = [], dpr = 1;
-  const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(42);
-  const build = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = canvas.width = innerWidth * dpr; H = canvas.height = innerHeight * dpr;
-    const count = innerWidth < 700 ? 16 : 28;
-    nodes = Array.from({ length: count }, () => ({ x: rnd() * W, y: rnd() * H * 0.95, r: (1 + rnd() * 1.6) * dpr }));
-    arcs = [];
-    nodes.forEach((a, i) => {
-      const near = nodes.map((b, j) => [j, Math.hypot(a.x - b.x, a.y - b.y)]).filter(([j]) => j !== i)
-        .sort((u, v) => u[1] - v[1]).slice(0, 2);
-      near.forEach(([j]) => {
-        if (j > i || !arcs.some(e => e.a === nodes[j] && e.b === a)) {
-          const b = nodes[j], mx2 = (a.x + b.x) / 2, my2 = (a.y + b.y) / 2;
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          arcs.push({ a, b, cx: mx2 + (b.y - a.y) * 0.25, cy: my2 - d * 0.2 - (a.x - b.x) * 0.05, t: rnd(), v: 0.0012 + rnd() * 0.0025 });
-        }
-      });
-    });
-  };
-  const pt = (e, t) => {
-    const u = 1 - t;
-    return [u * u * e.a.x + 2 * u * t * e.cx + t * t * e.b.x, u * u * e.a.y + 2 * u * t * e.cy + t * t * e.b.y];
-  };
-  const draw = () => {
-    requestAnimationFrame(draw);
-    if (document.hidden || scrollY > innerHeight * 1.6) return;
-    ctx.clearRect(0, 0, W, H);
-    const ox = -mx * 24 * dpr, oy = -my * 24 * dpr - scrollY * 0.25 * dpr;
-    ctx.save(); ctx.translate(ox, oy);
-    ctx.lineWidth = dpr;
-    arcs.forEach(e => {
-      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-      ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.quadraticCurveTo(e.cx, e.cy, e.b.x, e.b.y); ctx.stroke();
-      e.t = (e.t + e.v) % 1;
-      // Leuchtspur: mehrere Punkte hinter dem Kopf
-      for (let k = 0; k < 14; k++) {
-        const t = e.t - k * 0.012;
-        if (t < 0) break;
-        const [x, y] = pt(e, t);
-        ctx.fillStyle = `rgba(214,242,74,${0.75 * (1 - k / 14)})`;
-        ctx.beginPath(); ctx.arc(x, y, (k ? 1.4 : 2.2) * dpr, 0, 7); ctx.fill();
-      }
-    });
-    nodes.forEach(n => {
-      ctx.fillStyle = 'rgba(255,255,255,0.35)';
-      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 7); ctx.fill();
-    });
-    ctx.restore();
-  };
-  build(); addEventListener('resize', build);
-  draw(); frame();
+  frame();
 })();

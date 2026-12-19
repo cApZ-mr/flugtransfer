@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="/style.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="/fx.js" defer></script>
+  <script src="/globe-land.js" defer></script>
+  <script src="/globe.js" defer></script>
 </head>
 <body class="fx">
   <div class="progress" aria-hidden="true"><i></i></div>
@@ -91,7 +93,7 @@
     <!-- 2 · Laufband, bewegt sich mit dem Scrollen -->
     <div class="marquee" aria-hidden="true">
       <div class="m-row" data-speed="-0.35"><span>Kostenlos ✦ Kein Tracking ✦ Keine Werbung ✦ Ortszeit weltweit ✦ BMF-Pauschalen ✦ Regelprüfung ✦ Kostenlos ✦ Kein Tracking ✦ Keine Werbung ✦ Ortszeit weltweit ✦ BMF-Pauschalen ✦ Regelprüfung ✦</span></div>
-      <div class="m-row outline" data-speed="0.25"><span>Dienstplan ✦ Spesen ✦ Tauschbörse ✦ Chat ✦ Erinnerungen ✦ Dienstplan ✦ Spesen ✦ Tauschbörse ✦ Chat ✦ Erinnerungen ✦ Dienstplan ✦ Spesen ✦ Tauschbörse ✦</span></div>
+      <div class="m-row outline" data-speed="0.25"><span>Dienstplan ✦ Spesen ✦ Tauschbörse ✦ Freunde ✦ Erinnerungen ✦ Dienstplan ✦ Spesen ✦ Tauschbörse ✦ Freunde ✦ Erinnerungen ✦ Dienstplan ✦ Spesen ✦ Tauschbörse ✦</span></div>
     </div>
 
     <!-- 3 · Scroll-Story: Handy bleibt stehen, Bildschirm wechselt mit jedem Kapitel -->
@@ -178,17 +180,17 @@
         <div class="card glass" data-reveal>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></div>
           <h4>Tauschbörse</h4>
-          <p>Angebote mit Regelprüfung: Rolle, Überschneidung, Ruhezeit, freie Tage.</p>
+          <p>Angebote mit Regelprüfung: Rolle, Überschneidung, Ruhezeit, freie Tage. Absprache direkt im Chat.</p>
         </div>
         <div class="card glass" data-reveal>
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
-          <h4>Chat</h4>
-          <p>Tausch direkt absprechen. Die App erkennt die Freigabe an deinem Dienstplan.</p>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></div>
+          <h4>Freunde</h4>
+          <p>Sehen, wann Freunde frei haben, und Dienste gezielt nur einem Freund anbieten.</p>
         </div>
         <div class="card glass" data-reveal>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4"/></svg></div>
           <h4>Erinnerungen</h4>
-          <p>Vor Dienstbeginn, bei Planänderungen, neuen Nachrichten und passenden Angeboten.</p>
+          <p>Vor Dienstbeginn, bei Planänderungen, neuen Nachrichten und Angeboten von Freunden.</p>
         </div>
         <div class="card glass" data-reveal>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
@@ -230,6 +232,7 @@
             <li>Konto und Profil (Name, Rolle, Station, Airline)</li>
             <li>Deine Angebote in der Börse</li>
             <li>Chats – nur für die beiden Beteiligten sichtbar</li>
+            <li>Freunde: Benutzername, Profilbild und – nur wenn du teilst – dein Tagesstatus (frei, Flug, Standby, Boden) ohne Ziele oder Zeiten</li>
           </ul>
         </div>
       </div>
@@ -245,6 +248,8 @@
         <details class="glass" data-reveal><summary>Wo finde ich meinen Kalender-Link?</summary><p>In deiner Crew-Software gibt es meist eine Funktion wie „Kalender abonnieren“, „iCal-Export“ oder „Dienstplan synchronisieren“. Kopiere den Link (beginnt mit webcal:// oder https://) und füge ihn in Flugtransfer unter Profil › Dienstplan ein.</p></details>
         <details class="glass" data-reveal><summary>Warum kann ich mich nicht mit meiner privaten Mail anmelden?</summary><p>Die Börse ist nur für Crews derselben Airline. Deshalb ist die Anmeldung auf die Crew-Mail-Adressen der Airlines beschränkt.</p></details>
         <details class="glass" data-reveal><summary>Gilt ein Tausch, sobald wir uns im Chat einig sind?</summary><p>Nein. Ein Tausch gilt erst, wenn die Einsatzplanung deiner Airline ihn bestätigt hat. Flugtransfer erkennt die Freigabe, sobald der Dienst in deinem Dienstplan auftaucht. Die Regelprüfung der App ersetzt keine FTL-Prüfung.</p></details>
+        <details class="glass" data-reveal><summary>Kann ich einzelne Standby-Tage tauschen?</summary><p>Nein. Standby-Tage, die direkt aufeinander folgen, sind ein Block und lassen sich nur als Ganzes tauschen oder abgeben. Ein freier Tag dazwischen beginnt einen neuen Block. Standby tauschst du nur gegen Standby – oder gibst ihn ohne Gegenleistung ab.</p></details>
+        <details class="glass" data-reveal><summary>Was sehen meine Freunde?</summary><p>Nur, wenn du unter Profil › Freunde das Teilen einschaltest: für die nächsten Wochen pro Tag, ob du frei hast, fliegst, Standby oder Bodendienst hast – ohne Flugnummern, Ziele oder Zeiten. Freunde fügst du über ihren Benutzernamen hinzu.</p></details>
         <details class="glass" data-reveal><summary>Wie genau sind die Spesen?</summary><p>Die App rechnet nach den Verpflegungspauschalen des Bundesfinanzministeriums (Kalendertage in deutscher Zeit). Das ist eine unverbindliche Schätzung und keine Steuerberatung. Abweichende Sätze aus deinem Tarifvertrag kannst du selbst eintragen.</p></details>
         <details class="glass" data-reveal><summary>Hat Flugtransfer etwas mit meiner Airline zu tun?</summary><p>Nein. Flugtransfer ist unabhängig und steht in keiner Verbindung zu einer Fluggesellschaft.</p></details>
         <details class="glass" data-reveal><summary>Wie melde ich Inhalte oder Personen?</summary><p>Direkt in der App über „Melden“ im Chat oder am Angebot. Wir prüfen Meldungen innerhalb von 24 Stunden. Du kannst Personen außerdem blockieren.</p></details>
